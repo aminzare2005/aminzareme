@@ -54,7 +54,7 @@ Shop owner wants to **sign up, pick a theme, upload products, and share a \`/@us
     ],
     images: [
       {
-        src: "/images/selka.png",
+        src: "/images/selka.webp",
         alt: "Selka — Persian storefront builder mascot and interface",
         fit: "contain",
       },
@@ -89,7 +89,7 @@ Shop owner wants to **sign up, pick a theme, upload products, and share a \`/@us
     ],
     images: [
       {
-        src: "/images/vlonefarsi.png",
+        src: "/images/vlonefarsi.webp",
         alt: "Vlonefarsi streetwear storefront preview",
         fit: "cover",
       },

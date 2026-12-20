@@ -19,6 +19,12 @@ export const WORK_ITEMS = [
     description: "digital creative web design & development studio",
     image: "/images/hq4.png",
   },
+  {
+    company: "Finger Coder",
+    position: "Graphic Designer",
+    description: "creative tech community & digital design",
+    image: "/images/finger-coder.webp",
+  },
 ];
 
 export type ProjectItem = {
@@ -26,6 +32,8 @@ export type ProjectItem = {
   title: string;
   description: string;
   link: string;
+  image: string;
+  accent?: string;
   stack: string[];
   featured?: boolean;
 };
@@ -34,23 +42,29 @@ export const PROJECTS_ITEMS: ProjectItem[] = [
   {
     slug: "vlonefarsi",
     title: "vlonefarsi.ir",
-    description: "e-commerce website for vlonefarsi",
+    description: "e-commerce website",
     link: "/projects/vlonefarsi",
+    image: "/images/vlonefarsi.webp",
+    accent: "#27272a",
     stack: ["nextjs", "e-commerce"],
   },
   {
-    slug: "selka",
-    title: "Selka",
-    description: "persian shop-builder for cool brands",
-    link: "/projects/selka",
-    stack: ["nextjs", "saas"],
+    slug: "safaryaar",
+    title: "SafarYaar",
+    description: "smart persian tour finder",
+    link: "/projects/safaryaar",
+    image: "/images/safaryaar.webp",
+    accent: "#c2410c",
+    stack: ["nextjs", "ai"],
   },
   {
-    slug: "webha",
-    title: "Webha",
-    description: "next generation of persian blogging",
-    link: "/projects/webha",
-    stack: ["nextjs", "shadcn", "tailwind"],
+    slug: "learnpov",
+    title: "LearnPOV",
+    description: "persian learning community",
+    link: "/projects/learnpov",
+    image: "/images/learnpov.webp",
+    accent: "#0ea5e9",
+    stack: ["nextjs", "community"],
   },
 ];
 
@@ -58,7 +72,7 @@ export const COMMUNITY_ITEMS = [
   {
     name: "Finger Coder",
     role: "Graphic Designer",
-    logo: "/images/finger-coder.png",
+    logo: "/images/finger-coder.webp",
     color: "02c39a",
     link: {
       title: "instagram",

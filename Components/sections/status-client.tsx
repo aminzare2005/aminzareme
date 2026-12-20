@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useInView, useSpring, useTransform } from "framer-motion";
-import Section from "../section";
+import { ArrowUpRight, GithubIcon } from "lucide-react";
 import type { GitHubStats } from "@/lib/github";
+import { SpotlightCard } from "../ui/spotlight-card";
 
-function CountUpStat({ value, label }: { value: number; label: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+function CountUpNumber({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-40px" });
   const spring = useSpring(0, { stiffness: 60, damping: 20 });
   const display = useTransform(spring, (v) => `${Math.round(v)}`);
   const [text, setText] = useState("0");
@@ -25,36 +27,44 @@ function CountUpStat({ value, label }: { value: number; label: string }) {
   }, [display]);
 
   return (
-    <div ref={ref} className="flex flex-col items-center gap-1 p-4">
-      <motion.div
-        dir="ltr"
-        className="text-5xl font-extrabold tracking-tighter tabular-nums md:text-6xl"
-      >
-        <span aria-hidden className="text-accent">
-          +
-        </span>
-        {text}
-      </motion.div>
-      <p className="text-[11px] uppercase tracking-[0.14em] text-ink-faint">
-        {label}
-      </p>
-    </div>
+    <span ref={ref} dir="ltr" className="font-semibold tabular-nums text-ink">
+      <motion.span>+{text}</motion.span>
+    </span>
   );
 }
 
 export default function StatusClient({ stats }: { stats: GitHubStats }) {
-  const items = [
-    { value: stats.followers, label: "github followers" },
-    { value: stats.publicRepos, label: "github projects" },
-  ];
-
   return (
-    <Section id="status" index="04" className="p-0">
-      <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-2 md:divide-y-0 md:divide-x">
-        {items.map((item) => (
-          <CountUpStat key={item.label} value={item.value} label={item.label} />
-        ))}
-      </div>
-    </Section>
+    <Link
+      href="/github"
+      prefetch={false}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block"
+    >
+      <SpotlightCard innerClassName="flex items-center justify-between gap-3.5 px-5 py-3.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-paper text-ink">
+            <GithubIcon className="size-4" />
+          </div>
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <span className="font-display text-sm font-semibold tracking-tight text-ink">
+              GitHub
+            </span>
+            <span className="font-mono text-xs text-ink-faint">
+              <CountUpNumber value={stats.followers} /> followers
+              <span aria-hidden className="mx-1.5 text-ink-faint/50">
+                ·
+              </span>
+              <CountUpNumber value={stats.publicRepos} /> repos
+            </span>
+          </div>
+        </div>
+
+        <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-paper text-ink-muted transition-colors duration-200 group-hover:border-line-strong group-hover:bg-zinc-100 group-hover:text-ink">
+          <ArrowUpRight className="size-4" />
+        </span>
+      </SpotlightCard>
+    </Link>
   );
 }

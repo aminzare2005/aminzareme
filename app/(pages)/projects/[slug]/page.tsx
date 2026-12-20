@@ -47,9 +47,10 @@ function CaseSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="space-y-3.5 pt-3">
+    <section className="space-y-4 pt-4">
+      <hr className="section-rule mb-6" aria-hidden />
       <div className="flex items-center justify-between">
-        <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
+        <h2 className="font-display text-xl font-semibold tracking-tight text-ink">
           {label}
         </h2>
         {badge && (
@@ -72,12 +73,12 @@ export default async function CaseStudyPage({ params }: Props) {
   const remainingImages = study.images?.slice(1) ?? [];
 
   return (
-    <article className="space-y-8 px-5 py-6 md:px-7 md:py-8">
+    <article className="space-y-8 py-4 md:py-6">
       {/* Top navigation & breadcrumbs */}
       <nav aria-label="Breadcrumb">
         <Link
           href="/#projects"
-          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint transition-colors hover:text-ink"
+          className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted transition-colors hover:border-ink hover:text-ink"
         >
           <ArrowLeft className="size-3.5" />
           <span>projects</span>
@@ -88,8 +89,8 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {/* Header & Meta */}
       <header className="space-y-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-extrabold tracking-tighter text-ink md:text-4xl">
+        <div className="space-y-2.5">
+          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-ink md:text-5xl">
             {study.title}
           </h1>
           <p className="text-base leading-relaxed text-ink-muted md:text-lg">
@@ -108,7 +109,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {/* Primary / Hero Cover Image */}
       {primaryImage && (
-        <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-line bg-surface">
+        <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-line bg-surface">
           <Image
             src={primaryImage.src}
             alt={primaryImage.alt}
@@ -118,7 +119,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 ? "object-contain p-6 md:p-8"
                 : "object-cover object-top"
             }
-            sizes="(max-width: 768px) 100vw, 672px"
+            sizes="(max-width: 768px) 100vw, 768px"
             priority
           />
         </div>
@@ -195,7 +196,7 @@ export default async function CaseStudyPage({ params }: Props) {
               return (
                 <div
                   key={image.src}
-                  className="relative aspect-video w-full overflow-hidden rounded-xl border border-line bg-surface"
+                  className="relative aspect-video w-full overflow-hidden rounded-3xl border border-line bg-surface"
                 >
                   <Image
                     src={image.src}
@@ -206,7 +207,7 @@ export default async function CaseStudyPage({ params }: Props) {
                         ? "object-contain p-6 md:p-8"
                         : "object-cover object-top"
                     }
-                    sizes="(max-width: 768px) 100vw, 672px"
+                    sizes="(max-width: 768px) 100vw, 768px"
                     loading="lazy"
                   />
                 </div>
