@@ -23,7 +23,7 @@ export function LocalTime() {
 
   return (
     <span className="tabular-nums" suppressHydrationWarning>
-      IRAN, shiraz{time ? ` ${time}` : ""}
+      Iran, Shiraz{time ? `, ${time}` : ""}
     </span>
   );
 }
