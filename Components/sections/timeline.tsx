@@ -29,29 +29,59 @@ const MILESTONES = [
 
 function Timeline() {
   return (
-    <Section id="path" index="02">
-      <ol className="relative ms-2 space-y-2 border-s border-line ps-6">
-        {MILESTONES.map((milestone, i) => (
-          <li key={milestone.year} className="relative">
-            <span
-              aria-hidden
-              className={`absolute flex -inset-s-6 top-1.25 size-4 -translate-x-1/2 select-none items-center justify-center bg-surface font-mono text-sm leading-none ${
-                i === MILESTONES.length - 1 ? "text-accent" : "text-ink-faint"
-              }`}
-            >
-              ✶
-            </span>
-            <time className="font-mono text-xs uppercase tracking-[0.14em] text-ink-faint">
-              {milestone.year}
-            </time>
-            <h3 className="mt-0.5 font-bold tracking-tight">
-              {milestone.title}
-            </h3>
-            <p className="mt-1 max-w-prose text-sm leading-relaxed text-ink-muted">
-              {milestone.description}
-            </p>
-          </li>
-        ))}
+    <Section id="path" index="05" label="Timeline">
+      <ol>
+        {MILESTONES.map((milestone, i) => {
+          const isFirst = i === 0;
+          const isLast = i === MILESTONES.length - 1;
+          return (
+            <li key={milestone.year} className="relative flex gap-4">
+              {/* Left rail: full-height continuous line + dot centered with the h-6 year pill */}
+              <div className="relative flex w-5 shrink-0 justify-center">
+                {!isFirst && (
+                  <span
+                    aria-hidden
+                    className="absolute top-0 h-3 w-px bg-line-strong"
+                  />
+                )}
+                {!isLast && (
+                  <span
+                    aria-hidden
+                    className="absolute top-3 bottom-0 w-px bg-line-strong"
+                  />
+                )}
+                <div className="relative z-10 flex h-6 items-center justify-center">
+                  {isLast ? (
+                    <span
+                      aria-hidden
+                      className="relative flex size-3.5 items-center justify-center rounded-full bg-zinc-200 ring-[3px] ring-paper"
+                    >
+                      <span className="size-2 rounded-full bg-dark" />
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden
+                      className="size-2 rounded-full bg-zinc-400 ring-[3px] ring-paper"
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* Right content (bottom padding lives here so the left rail stretches the full row) */}
+              <div className={`min-w-0 flex-1 ${!isLast ? "pb-8" : ""}`}>
+                <time className="flex h-6 w-fit items-center rounded-full border border-line bg-surface px-2.5 font-mono text-[11px] leading-none uppercase tracking-[0.14em] text-ink-faint">
+                  {milestone.year}
+                </time>
+                <h3 className="font-display mt-2 text-lg font-semibold tracking-tight text-ink">
+                  {milestone.title}
+                </h3>
+                <p className="mt-1 max-w-prose text-sm leading-relaxed text-ink-muted">
+                  {milestone.description}
+                </p>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </Section>
   );

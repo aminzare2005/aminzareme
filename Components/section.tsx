@@ -11,29 +11,32 @@ function Section({
   className,
   classNameWrapper,
   animate = true,
+  showRule = true,
 }: {
   children: React.ReactNode;
-  /** Sheet index, e.g. "01" — rendered in the mono label row */
+  /** Subtle mono index, e.g. "01" */
   index?: string;
-  /** Mono uppercase label, e.g. "Work" */
+  /** Display section heading, e.g. "Work" */
   label?: string;
   id?: string;
   className?: string;
   classNameWrapper?: string;
   animate?: boolean;
+  showRule?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
 
   const content = (
     <>
+      {showRule && <hr className="section-rule mb-12 md:mb-14" aria-hidden />}
       {label && (
-        <div className="flex items-baseline justify-between border-b border-line px-5 py-2">
-          <h2 className="font-mono text-[11px] font-medium tracking-[0.18em] text-ink-muted">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink md:text-[26px]">
             {label}
           </h2>
         </div>
       )}
-      <div className={cn("p-5", className)}>
+      <div className={cn(className)}>
         <div className={cn(classNameWrapper)}>{children}</div>
       </div>
     </>
@@ -41,10 +44,7 @@ function Section({
 
   if (!animate) {
     return (
-      <section
-        id={id}
-        className="border-b border-line last:border-b-0 scroll-mt-6"
-      >
+      <section id={id} className="scroll-mt-10 pb-12 md:pb-14">
         {content}
       </section>
     );
@@ -53,8 +53,8 @@ function Section({
   return (
     <motion.section
       id={id}
-      className="border-b border-line last:border-b-0 scroll-mt-6"
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+      className="scroll-mt-10 pb-12 md:pb-14"
+      initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px 0px" }}
       transition={

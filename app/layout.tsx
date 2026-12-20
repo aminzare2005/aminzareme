@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Footer from "@/Components/footer";
 
-const font = Inter({
+const bricolage = Bricolage_Grotesque({
   display: "swap",
   subsets: ["latin"],
+  variable: "--font-bricolage",
+});
+
+const geistSans = Geist({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+});
+
+const geistMono = Geist_Mono({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -69,7 +82,7 @@ const personSchema = {
       "@type": "Person",
       name: "Amin Zare",
       url: "https://aminzare.me",
-      image: "https://aminzare.me/assets/avatar.jpg",
+      image: "https://aminzare.me/assets/avatar.webp",
       jobTitle: "Technical Product Manager",
       sameAs: [
         "https://github.com/aminzare2005",
@@ -88,7 +101,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${geistSans.variable} ${geistMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
@@ -97,11 +113,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${font.className} antialiased w-full`}>
-        <main className="sm:px-2 sm:pt-2 md:pb-28 md:pt-14">
-          <div className="w-full pb-18 md:pb-0 border border-line bg-surface md:mx-auto md:max-w-2xl">
-            {children}
-          </div>
+      <body className="antialiased w-full bg-paper text-ink">
+        <main className="mx-auto w-full max-w-3xl px-5 pt-10 pb-36 md:px-6 md:pt-16">
+          {children}
         </main>
         <Footer />
         <Analytics />
