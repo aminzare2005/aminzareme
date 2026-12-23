@@ -51,11 +51,12 @@ async function Hero() {
 
         {/* 3. Display Headline */}
         <h1 className="font-display text-4xl font-bold tracking-[-0.03em] leading-[1.05] text-ink sm:text-5xl md:text-[56px]">
-          Hey, I&apos;m Amin
+          Hey, I&apos;m Amin Zare
         </h1>
 
         {/* 4. Clean Typographic Role Line (no pill clutter) */}
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-xs text-ink-faint">
+          <span className="sr-only">aminzare</span>
           <span>
             <CalculateAge />
           </span>
@@ -67,6 +68,46 @@ async function Hero() {
               <span>{tag}</span>
             </span>
           ))}
+        </p>
+
+        {/* 5. Direct-answer BLUF intro naming the entity (visually hidden, rendered in raw HTML) */}
+        <p className="sr-only">
+          <strong className="font-semibold text-ink">
+            Amin Zare (aminzare)
+          </strong>{" "}
+          is a digital creator, technical product manager, and frontend
+          developer based in Shiraz, Iran.{" "}
+          <strong className="font-semibold text-ink">aminzare.ir</strong> is
+          defined as his official portfolio and product engineering hub,
+          documenting work as Co-Founder of{" "}
+          <Link
+            href="/about"
+            className="underline decoration-line-strong underline-offset-4 hover:text-ink"
+          >
+            HQ4
+          </Link>{" "}
+          and builder of{" "}
+          <Link
+            href="/projects/selka"
+            className="underline decoration-line-strong underline-offset-4 hover:text-ink"
+          >
+            Selka
+          </Link>
+          ,{" "}
+          <Link
+            href="/projects/vlonefarsi"
+            className="underline decoration-line-strong underline-offset-4 hover:text-ink"
+          >
+            Vlonefarsi
+          </Link>
+          , and{" "}
+          <Link
+            href="/projects/webha"
+            className="underline decoration-line-strong underline-offset-4 hover:text-ink"
+          >
+            Webha
+          </Link>
+          .
         </p>
 
         {/* 6. Inline Social Links */}
@@ -87,9 +128,9 @@ async function Hero() {
           ))}
           <span aria-hidden className="mx-1 h-4 w-px bg-line-strong" />
           <a
-            href="mailto:hi@aminzare.me"
-            aria-label="Email hi@aminzare.me"
-            title="hi@aminzare.me"
+            href="mailto:2005aminzare@gmail.com"
+            aria-label="Email 2005aminzare@gmail.com"
+            title="2005aminzare@gmail.com"
             className="grid size-9.5 place-items-center rounded-full border border-line bg-paper text-ink-muted transition-colors duration-200 hover:border-line-strong hover:bg-zinc-100 hover:text-ink active:scale-95"
           >
             <Mail className="size-[17px]" />
