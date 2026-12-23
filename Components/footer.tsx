@@ -12,18 +12,42 @@ const ReactLenis = dynamic(
 );
 
 const NAV_ITEMS = [
-  { id: "hero", href: "/#hero", label: "Top", icon: Home },
+  { id: "hero", href: "/", label: "Home", icon: Home },
   { id: "work", href: "/#work", label: "Work", icon: Briefcase },
   { id: "projects", href: "/#projects", label: "Projects", icon: FolderKanban },
   { id: "connect", href: "/#connect", label: "Connect", icon: Send },
 ] as const;
 
-function Footer() {
+function Footer({ version }: { version?: React.ReactNode }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
 
   return (
     <footer>
+      <div className="mx-auto w-full max-w-3xl px-5 pb-28 md:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 font-mono text-xs text-ink-faint">
+          <p>
+            Amin Zare <span className="sr-only">(aminzare)</span> ·{" "}
+            <Link href="/" className="hover:text-ink">
+              aminzare.ir
+            </Link>
+          </p>
+          <nav aria-label="Footer" className="sr-only">
+            <Link href="/about">About</Link>
+            <Link href="/projects/selka">Selka</Link>
+            <Link href="/projects/vlonefarsi">Vlonefarsi</Link>
+            <Link href="/projects/webha">Webha</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </nav>
+          {version && (
+            <span dir="ltr" className="text-[11px]">
+              v{version}
+            </span>
+          )}
+        </div>
+      </div>
       <ReactLenis root />
       <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-50 flex justify-center px-4 pb-6 pt-3">
         <nav
@@ -34,10 +58,12 @@ function Footer() {
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isHighlighted = item.id === "connect";
+            const href =
+              item.id === "hero" ? "/" : isHome ? `#${item.id}` : item.href;
             return (
               <Link
                 key={item.id}
-                href={isHome ? `#${item.id}` : item.href}
+                href={href}
                 aria-label={item.label}
                 className={cn(
                   "flex h-11 items-center rounded-full px-3.5 text-sm transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] active:scale-95",
