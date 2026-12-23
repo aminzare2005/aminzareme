@@ -37,6 +37,7 @@
   --font-display: var(--font-bricolage), var(--font-geist-sans), system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-persian: "Estedad", var(--font-geist-sans), system-ui, sans-serif;
 }
 
 @property --beam-angle {
@@ -174,6 +175,21 @@ body {
   @apply font-bold tracking-tight text-ink mt-6 mb-2 first:mt-0;
 }
 
+.markdown-body h2 {
+  @apply text-xl md:text-2xl;
+}
+
+.font-persian,
+[dir="rtl"] .font-persian,
+[dir="rtl"] .markdown-body,
+[dir="rtl"] .markdown-body h1,
+[dir="rtl"] .markdown-body h2,
+[dir="rtl"] .markdown-body h3,
+[dir="rtl"] .markdown-body h4 {
+  font-family: var(--font-persian);
+  letter-spacing: 0;
+}
+
 .markdown-body h3 {
   @apply text-lg md:text-xl;
 }
@@ -198,8 +214,18 @@ body {
   @apply list-none space-y-2 my-2 ps-1;
 }
 
+[dir="rtl"] .markdown-body ul {
+  padding-left: 0;
+  padding-right: 0.25rem;
+}
+
 .markdown-body ul > li {
   @apply relative ps-5 leading-relaxed;
+}
+
+[dir="rtl"] .markdown-body ul > li {
+  padding-left: 0;
+  padding-right: 1.35rem;
 }
 
 .markdown-body ul > li::before {
@@ -207,12 +233,28 @@ body {
   @apply absolute left-0 text-ink text-xs top-1 select-none;
 }
 
+[dir="rtl"] .markdown-body ul > li::before {
+  left: auto;
+  right: 0;
+}
+
 .markdown-body ol {
-  @apply list-decimal space-y-2 my-2 ps-5 font-sans leading-relaxed marker:font-mono marker:text-xs marker:text-ink-faint;
+  @apply list-decimal list-inside space-y-2 my-2 ps-1 font-sans leading-relaxed marker:font-mono marker:text-xs marker:text-ink-faint;
+}
+
+[dir="rtl"] .markdown-body ol {
+  font-family: var(--font-persian);
+  padding-left: 0;
+  padding-right: 0.25rem;
 }
 
 .markdown-body blockquote {
-  @apply border-l-2 border-ink/40 bg-surface rounded-r-xl px-4 py-2.5 text-ink-muted italic my-3 text-sm;
+  @apply border-l-2 border-ink/40 bg-surface rounded-xl px-4 py-2.5 text-ink-muted italic my-3 text-sm;
+}
+
+[dir="rtl"] .markdown-body blockquote {
+  border-left-width: 0;
+  border-right-width: 2px;
 }
 
 .markdown-body code:not(pre code) {
@@ -233,4 +275,21 @@ body {
 
 .markdown-body hr {
   @apply border-t border-line my-6;
+}
+
+.markdown-body img {
+  @apply my-5 w-full h-auto rounded-2xl border border-line bg-surface object-cover;
+}
+
+.markdown-body table {
+  @apply w-full border-collapse my-4 text-sm;
+}
+
+.markdown-body th,
+.markdown-body td {
+  @apply border border-line px-3 py-2 text-start;
+}
+
+.markdown-body th {
+  @apply bg-surface font-semibold text-ink;
 }
