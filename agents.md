@@ -210,6 +210,28 @@ export type CaseStudy = {
 3. **Updating Experience / Timeline**:
    - Update `WORK_ITEMS` or `COMMUNITY_ITEMS` in `constants/items.ts`.
    - Update `MILESTONES` in `Components/sections/timeline.tsx`.
+4. **New Idea / Collaboration Proposal (`/ideas/[slug]`)**:
+   - Create a Markdown file in `content/ideas/<slug>.md` (the filename becomes the URL slug `/ideas/<slug>`, and it is automatically listed on `/ideas`).
+   - Do **not** add `/ideas` or `/ideas/[slug]` to `app/sitemap.ts` or homepage sections; these pages are intentionally `noindex, nofollow` for direct sharing.
+   - Use standard YAML frontmatter at the top of the `.md` file:
+     ```yaml
+     ---
+     title: "عنوان ایده"
+     subtitle: "توضیح کوتاه"
+     dir: "rtl" # "rtl" (Persian, Estedad font) or "ltr" (English)
+     coverImage: "/images/example.webp" # Optional, place image in public/images/
+     coverAlt: "توضیح تصویر"
+     coverFit: "cover" # "cover" or "contain"
+     ctaTitle: "پایه همکاری هستید؟" # Optional override
+     ctaSubtitle: "متن کوتاه دعوت به همکاری" # Optional override
+     links: # Optional quick links
+       - title: "عنوان لینک"
+         href: "https://example.com"
+     ---
+     ```
+   - Write free-form Markdown below the frontmatter (`##`, `**bold**`, `*italic*`, `- lists`, `> blockquote`, `[link](url)`, `![alt](/images/...)`).
+   - Referenced images must live in `public/images/` (or be valid external URLs).
+   - The bottom CTA automatically renders WhatsApp (`https://wa.me/989164576853`), Phone (`tel:+989164576853`), and Email (`mailto:hi@aminzare.me`).
 
 ### 3. Verification & Type Checking
 
@@ -230,6 +252,7 @@ npm run build
 | Task Type | Focus Areas | Key Files |
 | :--- | :--- | :--- |
 | **Content Updates** | Update projects, skills, links | `constants/items.ts`, `constants/case-studies.ts`, `constants/site.ts` |
+| **Ideas & Proposals** | Add/edit collaboration pitches | `content/ideas/<slug>.md`, `lib/ideas.ts`, `app/(pages)/ideas/` |
 | **UI & Styling** | Layout, tokens, responsive fixes | `app/globals.css`, `Components/section.tsx`, `app/layout.tsx` |
 | **New Section** | Create modular section | `Components/sections/[name].tsx`, import in `app/(main)/page.tsx` |
 | **SEO & OpenGraph** | Metadata, OG banners, sitemap | `app/layout.tsx`, `app/opengraph-image.tsx`, `app/sitemap.ts` |
