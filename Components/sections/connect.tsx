@@ -1,5 +1,4 @@
 import Section from "../section";
-import { DisplayVersion } from "../displayVersion";
 import { BorderBeam } from "../ui/border-beam";
 import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
@@ -29,11 +28,11 @@ function Connect() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               title="Email me for projects & connection"
-              href="mailto:hi@aminzare.me"
+              href="mailto:2005aminzare@gmail.com"
               className="shine-sweep inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-dark transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <Mail className="size-4" />
-              <span>hi@aminzare.me</span>
+              <span>2005aminzare@gmail.com</span>
             </a>
             <Link
               href="/x"
@@ -45,13 +44,6 @@ function Connect() {
               <span>Message on X</span>
               <ArrowUpRight className="size-4 text-white/70" />
             </Link>
-          </div>
-
-          <div
-            dir="ltr"
-            className="mt-2 flex items-center justify-center gap-1.5 font-mono text-[11px] text-white/45"
-          >
-            Amin Zare ✶ v<DisplayVersion />
           </div>
         </div>
       </BorderBeam>
