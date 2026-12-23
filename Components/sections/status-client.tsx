@@ -12,7 +12,7 @@ function CountUpNumber({ value }: { value: number }) {
   const isInView = useInView(ref, { once: true, margin: "-40px" });
   const spring = useSpring(0, { stiffness: 60, damping: 20 });
   const display = useTransform(spring, (v) => `${Math.round(v)}`);
-  const [text, setText] = useState("0");
+  const [text, setText] = useState(String(value));
 
   useEffect(() => {
     if (isInView) {
