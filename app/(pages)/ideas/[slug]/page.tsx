@@ -20,7 +20,9 @@ type Props = {
 const PHONE_E164 = "+989164576853";
 const PHONE_DISPLAY = "+98 916 457 6853";
 const WHATSAPP_URL = "https://wa.me/989164576853";
-const EMAIL = "hi@aminzare.me";
+import { BRAND_HANDLE, BRAND_NAME, SITE_URL } from "@/constants/site";
+
+const EMAIL = "2005aminzare@gmail.com";
 
 export async function generateStaticParams() {
   return getIdeaSlugs().map((slug) => ({ slug }));
@@ -45,8 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${idea.title} | Amin Zare`,
       description: idea.subtitle || "Collaboration proposal",
-      url: `https://aminzare.me/ideas/${slug}`,
-      siteName: "Amin Zare",
+      url: `${SITE_URL}/ideas/${slug}`,
+      siteName: `${BRAND_NAME} (${BRAND_HANDLE})`,
       type: "article",
     },
   };

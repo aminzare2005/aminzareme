@@ -9,6 +9,7 @@ import {
 } from "@/constants/case-studies";
 import { Markdown } from "@/Components/ui/markdown";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { BRAND_HANDLE, BRAND_NAME, SITE_URL } from "@/constants/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -24,14 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!study) return { title: "Page Not Found | Amin Zare" };
 
   return {
-    title: `${study.title} — Case Study | Amin Zare`,
+    title: `${study.title} — Case Study | ${BRAND_NAME} (${BRAND_HANDLE})`,
     description: study.subtitle,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
-      title: `${study.title} | Amin Zare`,
+      title: `${study.title} | ${BRAND_NAME} (${BRAND_HANDLE})`,
       description: study.subtitle,
-      url: `https://aminzare.me/projects/${slug}`,
-      siteName: "Amin Zare Portfolio",
+      url: `${SITE_URL}/projects/${slug}`,
+      siteName: `${BRAND_NAME} (${BRAND_HANDLE})`,
       type: "article",
     },
   };
