@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Hero from "@/Components/sections/hero";
 import Work from "@/Components/sections/work";
 import Projects from "@/Components/sections/projects";
-import Timeline from "@/Components/sections/timeline";
 import FAQ, { FAQ_ITEMS } from "@/Components/sections/faq";
 import Connect from "@/Components/sections/connect";
 import { BRAND_HANDLE, BRAND_NAME, SITE_URL } from "@/constants/site";
@@ -54,7 +53,6 @@ export default function Home() {
       <Hero />
       <Work />
       <Projects />
-      <Timeline />
       <FAQ />
       <Connect />
     </>

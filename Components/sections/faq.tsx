@@ -1,38 +1,48 @@
+import { ChevronDown } from "lucide-react";
+import Section from "../section";
+
 export const FAQ_ITEMS = [
   {
-    question: "Who is Amin Zare (aminzare)?",
+    question: "What can I build for you?",
     answer:
-      "Amin Zare (aminzare, also known online as @cwpslxck) is a digital creator, technical product manager, and frontend developer based in Shiraz, Iran. He co-founded the creative web studio HQ4 and builds AI-enabled web products.",
+      "I can build custom high-converting websites and web apps or fast ecommerce storefronts from idea to live website.",
   },
   {
-    question: "What products and case studies has Amin Zare built?",
+    question: "How fast do I ship?",
     answer:
-      "Documented case studies include Selka (a multi-tenant Persian storefront builder), Vlonefarsi (high-traffic streetwear e-commerce where over 90% of buyers shop on mobile), and Webha (a modern Persian blogging platform MVP).",
+      "Landing page or simple websites in few days - full web app or ecommerce store in 2-3 weeks - across AI enabled agile method sprints.",
   },
   {
-    question: "What technology stack does aminzare use?",
+    question: "How can you start working with me?",
     answer:
-      "Amin Zare primarily builds with Next.js, React, TypeScript, Tailwind CSS, Prisma, PostgreSQL, Supabase, and TanStack Query, pairing server-rendered performance with clean visual design systems.",
-  },
-  {
-    question: "How can I contact or collaborate with Amin Zare?",
-    answer:
-      "You can email 2005aminzare@gmail.com directly, book a meeting via Google Calendar on the Contact page, or connect through GitHub (@aminzare2005), LinkedIn, and X (@aminzarex).",
+      "I'm currently open to collaboration on new projects - you can book a quick 30min call on my Google Meet. Also you could contact me via Email, X and WhatsApp.",
   },
 ] as const;
 
 export default function FAQ() {
   return (
-    <section id="faq" className="sr-only">
-      <h2>Frequently Asked Questions</h2>
-      <div>
-        {FAQ_ITEMS.map((item) => (
-          <div key={item.question}>
-            <h3>{item.question}</h3>
-            <p>{item.answer}</p>
-          </div>
+    <Section id="faq">
+      <div className="space-y-3">
+        {FAQ_ITEMS.map((item, i) => (
+          <details
+            key={item.question}
+            name="faq"
+            open={i === 0}
+            className="group rounded-2xl border border-line bg-surface transition-colors open:bg-paper"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-medium tracking-tight text-ink select-none [&::-webkit-details-marker]:hidden">
+              <span>{item.question}</span>
+              <ChevronDown
+                aria-hidden
+                className="size-4 shrink-0 text-ink-faint transition-transform duration-200 group-open:rotate-180"
+              />
+            </summary>
+            <p className="px-5 pb-4 text-sm leading-relaxed text-ink-muted">
+              {item.answer}
+            </p>
+          </details>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }
