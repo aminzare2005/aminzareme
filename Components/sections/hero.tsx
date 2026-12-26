@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { BOOKING_URL, OPEN_TO_WORK } from "@/constants/site";
 import {
-  ArrowDown,
   ArrowUpRight,
   GithubIcon,
   InstagramIcon,
@@ -152,10 +151,9 @@ async function Hero() {
           )}
           <Link
             href="#projects"
-            className="group inline-flex items-center gap-1.5 text-xs font-medium text-ink-faint transition-colors hover:text-ink"
+            className="inline-flex items-center text-xs font-medium text-ink-faint transition-colors hover:text-ink"
           >
             <span>See my projects</span>
-            <ArrowDown className="size-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
           </Link>
         </div>
       </div>
