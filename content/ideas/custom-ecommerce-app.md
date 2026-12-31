@@ -9,8 +9,6 @@ coverFit: "cover"
 ctaTitle: "آماده شروع همکاری هستید؟"
 ctaSubtitle: "برای دیدن دموی زنده و بررسی جزئیات پروژه پیام دهید یا تماس بگیرید."
 links:
-  - title: "رزرو زمان جلسه"
-    href: "https://calendar.app.google/GW4TKqafxwUnDs5z7"
   - title: "سوابق و پروژه‌های فنی (aminzare.ir)"
     href: "https://aminzare.ir"
 ---
