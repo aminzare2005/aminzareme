@@ -106,7 +106,7 @@ export default async function IdeaPage({ params }: Props) {
 
       {/* Optional Cover Image */}
       {idea.coverImage && (
-        <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-line bg-surface">
+        <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-line bg-surface">
           <Image
             src={idea.coverImage}
             alt={idea.coverAlt || idea.title}
