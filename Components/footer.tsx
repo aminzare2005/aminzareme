@@ -74,7 +74,9 @@ function Footer({ version }: { version?: React.ReactNode }) {
               >
                 <Icon className="size-[19px] shrink-0" />
                 {isHighlighted && (
-                  <span className="ml-2 whitespace-nowrap">{item.label}</span>
+                  <span className="ml-2 whitespace-nowrap font-display tracking-[-0.02em]">
+                    {item.label}
+                  </span>
                 )}
               </Link>
             );
