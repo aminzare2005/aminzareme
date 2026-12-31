@@ -278,7 +278,7 @@ body {
 }
 
 .markdown-body img {
-  @apply my-5 w-full h-auto rounded-2xl border border-line bg-surface object-cover;
+  @apply my-5 w-full h-auto rounded-lg border border-line bg-surface object-cover;
 }
 
 .markdown-body table {
